@@ -1,0 +1,14 @@
+config:
+  log_dir: "integration/logs"
+  python_cmd: "python3"
+
+experiments:
+  - name: "slp-integration-test"
+    script: "slp_train.py"
+    runs:
+      # Job 1: Short run
+      - args: "--epochs 5 --lr 0.01 --name run1"
+      
+      # Job 2: Longer run (Simulates concurrent work)
+      - args: "--epochs 8 --lr 0.001 --name run2"
+        gpus: 1
